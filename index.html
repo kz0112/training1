@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FitGalaxy – Ultimate Training Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-main:#020617;
+      --bg-soft:#020c1b;
+      --bg-glass:rgba(15,23,42,0.85);
+      --accent:#22c55e;
+      --accent-soft:#4ade80;
+      --accent-alt:#38bdf8;
+      --danger:#f97373;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --border:#1f2937;
+      --shadow-big:0 22px 70px rgba(0,0,0,0.75);
+      --radius-lg:26px;
+      --radius-md:18px;
+      --radius-pill:999px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{height:100%;}
+    body{
+      font-family:"Montserrat",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(34,197,94,0.22), transparent 55%),
+        radial-gradient(circle at bottom, rgba(56,189,248,0.16), transparent 55%),
+        var(--bg-main);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+    }
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+
+    /* Layout */
+    .container{
+      max-width:1200px;
+      margin:0 auto;
+      padding:0 16px;
+    }
+
+    /* Header */
+    .header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(18px);
+      background:linear-gradient(to bottom, rgba(2,6,23,0.98), rgba(2,6,23,0.75));
+      border-bottom:1px solid rgba(148,163,184,0.25);
+    }
+    .header-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 16px;
+      gap:16px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      font-size:20px;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+    }
+    .logo-badge{
+      width:40px;height:40px;
+      border-radius:50%;
+      background:conic-gradient(from 140deg,#22c55e,#38bdf8,#a855f7,#22c55e);
+      display:grid;place-items:center;
+      box-shadow:0 0 0 2px rgba(15,23,42,0.9);
+      font-size:20px;
+    }
+
+    .nav{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .nav a{
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:600;
+      color:var(--muted);
+      border:1px solid transparent;
+      transition:.22s;
+      cursor:pointer;
+    }
+    .nav a:hover{
+      color:var(--text);
+      border-color:rgba(148,163,184,0.4);
+      background:rgba(15,23,42,0.9);
+    }
+    .nav a.nav-primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent-soft));
+      color:#022c22;
+      border:none;
+      box-shadow:0 12px 35px rgba(34,197,94,0.55);
+    }
+
+    /* Hero */
+    .hero{
+      padding:40px 0 72px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+      gap:32px;
+      align-items:center;
+    }
+    @media(max-width:900px){
+      .hero-grid{grid-template-columns:1fr;}
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:4px 10px;
+      border-radius:999px;
+      background:rgba(15,23,42,0.9);
+      border:1px solid rgba(148,163,184,0.4);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:0.12em;
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+    .eyebrow span.tag{
+      padding:3px 8px;
+      border-radius:999px;
+      background:rgba(34,197,94,0.14);
+      color:var(--accent-soft);
+      font-weight:700;
+      font-size:10px;
+    }
+
+    .hero-title{
+      font-size:clamp(32px,4vw,52px);
+      font-weight:900;
+      line-height:1.05;
+      margin-bottom:12px;
+    }
+    .hero-title span.gradient{
+      background:linear-gradient(135deg,var(--accent),var(--accent-alt));
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+    .hero-sub{
+      font-size:15px;
+      color:var(--muted);
+      max-width:520px;
+      line-height:1.5;
+      margin-bottom:20px;
+    }
+    .hero-cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:18px;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      border-radius:var(--radius-pill);
+      padding:11px 20px;
+      font-size:14px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition:.22s;
+      white-space:nowrap;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent-soft));
+      color:#022c22;
+      box-shadow:0 16px 45px rgba(34,197,94,0.55);
+    }
+    .btn-primary:hover{transform:translateY(-1px) scale(1.02);}
+    .btn-ghost{
+      background:rgba(15,23,42,0.9);
+      color:var(--text);
+      border:1px solid rgba(148,163,184,0.5);
+    }
+    .btn-ghost:hover{
+      background:rgba(15,23,42,1);
+    }
+
+    .hero-meta{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .hero-meta span{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(15,23,42,0.9);
+      border:1px solid rgba(31,41,55,0.9);
+    }
+
+    .hero-card{
+      position:relative;
+      background:radial-gradient(circle at top left,rgba(56,189,248,0.25),transparent 55%),
+                 radial-gradient(circle at bottom right,rgba(34,197,94,0.25),transparent 55%),
+                 var(--bg-glass);
+      border-radius:var(--radius-lg);
+      padding:20px;
+      box-shadow:var(--shadow-big);
+      overflow:hidden;
+      min-height:260px;
+    }
+    .hero-stat-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      margin-bottom:18px;
+    }
+    @media(max-width:700px){
+      .hero-stat-grid{grid-template-columns:1fr;}
+    }
+    .hero-stat{
+      padding:10px 12px;
+      border-radius:18px;
+      background:rgba(15,23,42,0.9);
+      border:1px solid rgba(30,64,175,0.8);
+      font-size:12px;
+    }
+    .hero-stat .num{
+      font-size:20px;
+      font-weight:800;
+      color:var(--accent-soft);
+    }
+    .hero-athlete{
+      position:absolute;
+      inset:auto -40px -40px auto;
+      width:180px;
+      opacity:0.3;
+      filter:saturate(1.3) contrast(1.1);
+      pointer-events:none;
+    }
+    .hero-tagline{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* Sections */
+    .section{
+      padding:40px 0 64px;
+    }
+    .section-header{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:8px;
+      margin-bottom:28px;
+    }
+    .section-kicker{
+      font-size:11px;
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .section-title{
+      font-size:24px;
+      font-weight:800;
+    }
+    .section-sub{
+      font-size:13px;
+      color:var(--muted);
+      max-width:480px;
+    }
+
+    .grid{
+      display:grid;
+      gap:18px;
+    }
+    @media(min-width:760px){
+      .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+      .grid-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+    }
+
+    .card{
+      background:var(--bg-glass);
+      border-radius:var(--radius-md);
+      border:1px solid var(--border);
+      padding:18px 18px 16px;
+      box-shadow:0 14px 35px rgba(15,23,42,0.85);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background:radial-gradient(circle at top left,rgba(56,189,248,0.16),transparent 55%);
+      opacity:0;
+      transition:.35s;
+      pointer-events:none;
+    }
+    .card:hover::before{opacity:1;}
+    .card-title{
+      font-size:16px;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+    .card-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:11px;
+      color:var(--muted);
+      background:rgba(15,23,42,0.9);
+      margin-bottom:8px;
+    }
+    .card p{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+    .badge-goal{
+      font-size:11px;
+      font-weight:700;
+      padding:3px 9px;
+      border-radius:999px;
+      background:rgba(34,197,94,0.16);
+      color:var(--accent-soft);
+    }
+
+    .label{
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+    .field{
+      width:100%;
+      padding:9px 11px;
+      border-radius:999px;
+      border:1px solid rgba(55,65,81,0.9);
+      background:#020617;
+      color:var(--text);
+      font-size:13px;
+      outline:none;
+    }
+    .field:focus{
+      border-color:var(--accent-soft);
+      box-shadow:0 0 0 1px rgba(34,197,94,0.35);
+    }
+    .field-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .chip-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:6px;
+    }
+    .chip{
+      font-size:10px;
+      padding:4px 8px;
+      border-radius:999px;
+      background:rgba(15,23,42,0.9);
+      border:1px solid rgba(55,65,81,0.9);
+      color:var(--muted);
+    }
+
+    /* Planner table */
+    .plan-table{
+      margin-top:10px;
+      border-radius:18px;
+      border:1px solid rgba(55,65,81,0.9);
+      overflow:hidden;
+      font-size:12px;
+    }
+    .plan-row{
+      display:grid;
+      grid-template-columns:100px minmax(0,1fr);
+      border-bottom:1px solid rgba(31,41,55,0.9);
+    }
+    .plan-row:last-child{border-bottom:none;}
+    .plan-day{
+      background:#020617;
+      padding:8px 10px;
+      font-weight:700;
+      color:var(--accent-soft);
+    }
+    .plan-workout{
+      padding:8px 10px;
+      color:var(--muted);
+    }
+
+    /* Tools */
+    .metric{
+      font-size:13px;
+      margin-top:8px;
+      color:var(--muted);
+    }
+    .metric span.value{
+      font-weight:800;
+      color:var(--accent-soft);
+    }
+
+    /* Timer */
+    .timer-display{
+      font-size:32px;
+      font-weight:800;
+      text-align:center;
+      margin:10px 0 12px;
+      letter-spacing:0.12em;
+    }
+    .timer-controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:center;
+    }
+    .btn-small{
+      font-size:12px;
+      padding:7px 12px;
+    }
+
+    /* Library */
+    .exercise-card{
+      cursor:pointer;
+      transition:.25s;
+    }
+    .exercise-card h4{
+      font-size:14px;
+      margin-bottom:4px;
+    }
+    .exercise-meta{
+      font-size:11px;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+    .exercise-detail{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .35s ease;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .exercise-card.open .exercise-detail{
+      max-height:240px;
+    }
+    .exercise-card.open{
+      border-color:rgba(56,189,248,0.85);
+    }
+
+    /* About/footer */
+    .about-grid{
+      display:grid;
+      gap:18px;
+    }
+    @media(min-width:760px){
+      .about-grid{grid-template-columns:2.1fr 1fr;}
+    }
+    .tagline{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:6px;
+    }
+
+    footer{
+      border-top:1px solid rgba(30,64,175,0.8);
+      padding:18px 16px 28px;
+      text-align:center;
+      font-size:11px;
+      color:var(--muted);
+    }
+
+    /* Small utilities */
+    .mt-8{margin-top:8px;}
+    .mt-12{margin-top:12px;}
+    .mt-16{margin-top:16px;}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      <div class="logo-badge">🏋️</div>
+      <div>FitGalaxy</div>
+    </div>
+    <nav class="nav">
+      <a href="#home" data-scroll>Home</a>
+      <a href="#goals" data-scroll>Goals</a>
+      <a href="#planner" data-scroll>Planner</a>
+      <a href="#tools" data-scroll>Tools</a>
+      <a href="#library" data-scroll>Exercises</a>
+      <a href="#about" class="nav-primary" data-scroll>Start today</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home" class="hero">
+  <div class="container hero-grid">
+    <!-- Left hero -->
+    <div>
+      <div class="eyebrow">
+        PRO training platform
+        <span class="tag">even without a personal coach</span>
+      </div>
+      <h1 class="hero-title">
+        Build your <span class="gradient">strongest</span> version in 90 days.
+      </h1>
+      <p class="hero-sub">
+        FitGalaxy is an interactive site for fat loss, muscle gain, better running and overall health.
+        Whatever your level, we give you a ready-to-use plan.
+      </p>
+
+      <div class="hero-cta">
+        <button class="btn btn-primary" data-scroll="#planner">
+          🚀 Create a plan now
+        </button>
+        <button class="btn btn-ghost" data-scroll="#tools">
+          📊 Calculate calories &amp; BMI
+        </button>
+      </div>
+
+      <div class="hero-meta">
+        <span>🔥 4 main tracks</span>
+        <span>📅 7-day ready plans</span>
+        <span>⏱️ Timer, calculator, exercise library</span>
+      </div>
+    </div>
+
+    <!-- Right card -->
+    <div class="hero-card">
+      <div class="hero-stat-grid">
+        <div class="hero-stat">
+          <div class="num">+12k</div>
+          <div>training minutes<br>per month</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">4</div>
+          <div>goals: fat loss, muscle, running, health</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">7/7</div>
+          <div>weekly structure with rest days</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">24/7</div>
+          <div>digital coach always with you</div>
+        </div>
+      </div>
+      <p class="hero-tagline">
+        “The hardest workout is the first step. The rest is just repetition and structure.”
+      </p>
+
+      <!-- background image -->
+      <img class="hero-athlete"
+           src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80"
+           alt="athlete">
+    </div>
+  </div>
+</main>
+
+<!-- GOALS -->
+<section id="goals" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">goals</div>
+      <div class="section-title">What result are you chasing?</div>
+      <p class="section-sub">
+        Pick your primary goal – fat loss, muscle, running or just more energy.
+        When we build your plan, we will lean on these directions.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="card-pill">
+          🔥 Fat-burning mode
+          <span class="badge-goal">Fat loss</span>
+        </div>
+        <h3 class="card-title">Drop fat &amp; lean out</h3>
+        <p>
+          Combination of moderate cardio, strength training and HIIT. Improves heart and lung
+          function while gradually reducing body fat percentage.
+        </p>
+        <div class="chip-row">
+          <span class="chip">30–45 min</span>
+          <span class="chip">10–15k steps</span>
+          <span class="chip">calorie deficit</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-pill">
+          💪 Strength mode
+          <span class="badge-goal">Muscle</span>
+        </div>
+        <h3 class="card-title">Build muscle &amp; strength</h3>
+        <p>
+          Slow but progressive overload: compound lifts, multi-joint movements, quality sleep,
+          and a protein-rich diet.
+        </p>
+        <div class="chip-row">
+          <span class="chip">3–5x / week</span>
+          <span class="chip">progressive overload</span>
+          <span class="chip">protein 1.6–2 g/kg</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-pill">
+          🏃 Endurance
+          <span class="badge-goal">Running</span>
+        </div>
+        <h3 class="card-title">Run &amp; cardio shape</h3>
+        <p>
+          Long easy runs, tempo intervals, and recovery days. Perfect for 5K, 10K or half-marathon prep.
+        </p>
+        <div class="chip-row">
+          <span class="chip">Zone 2</span>
+          <span class="chip">LSD long run</span>
+          <span class="chip">intervals</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PLANNER -->
+<section id="planner" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">planner</div>
+      <div class="section-title">Let’s build a 7-day SMART plan</div>
+      <p class="section-sub">
+        Choose your goal, level and how many days per week you want to train.
+        The algorithm will create a starter structure. You can always edit it for your lifestyle.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="field-row">
+          <div style="flex:1 1 120px;">
+            <div class="label">Goal</div>
+            <select class="field" id="goalSelect">
+              <option value="loss">Fat loss / cutting</option>
+              <option value="muscle">Muscle / strength</option>
+              <option value="run">Running / endurance</option>
+              <option value="health">General health</option>
+            </select>
+          </div>
+          <div style="flex:1 1 120px;">
+            <div class="label">Level</div>
+            <select class="field" id="levelSelect">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row mt-12">
+          <div style="flex:1 1 120px;">
+            <div class="label">Training days per week</div>
+            <input type="number" min="2" max="7" value="4" class="field" id="daysInput">
+          </div>
+          <div style="flex:1 1 120px;">
+            <div class="label">Your main focus</div>
+            <input type="text" class="field" id="focusInput" placeholder="E.g. long runs, abs, back strength...">
+          </div>
+        </div>
+
+        <button class="btn btn-primary mt-16" id="buildPlanBtn">
+          🧠 Build my weekly plan
+        </button>
+
+        <p class="metric">
+          Tip: the most important metric is <span class="value">consistency</span>.
+          A “good enough” plan you follow beats a perfect plan you quit.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-pill">
+          📅 7-day overview
+        </div>
+        <h3 class="card-title">Your weekly training map</h3>
+        <p class="mt-8" style="font-size:13px;color:var(--muted);">
+          Below is a sample plan generated from your inputs. Feel free to swap days
+          or plug in your favorite exercises.
+        </p>
+
+        <div id="planOutput" class="plan-table mt-12">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">tools</div>
+      <div class="section-title">Know your body’s numbers</div>
+      <p class="section-sub">
+        BMI, rough daily calories and a simple training timer. This is not medical advice,
+        but a handy guideline to adjust your routine.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <!-- BMI & Calories -->
+      <div class="card">
+        <div class="card-pill">📊 BMI &amp; calories</div>
+        <h3 class="card-title">Key indicators</h3>
+
+        <div class="mt-8">
+          <div class="label">Height (cm)</div>
+          <input type="number" class="field" id="heightInput" placeholder="E.g. 176">
+        </div>
+        <div class="mt-8">
+          <div class="label">Weight (kg)</div>
+          <input type="number" class="field" id="weightInput" placeholder="E.g. 70">
+        </div>
+        <div class="mt-8">
+          <div class="label">Gender</div>
+          <select class="field" id="genderInput">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div class="mt-8">
+          <div class="label">Activity level</div>
+          <select class="field" id="activityInput">
+            <option value="1.2">Low (office / almost no sport)</option>
+            <option value="1.375">Light (2–3 workouts/week)</option>
+            <option value="1.55">Moderate (3–5 workouts/week)</option>
+            <option value="1.725">High (6–7 workouts/week)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary mt-16" id="calcBtn">
+          📐 Calculate
+        </button>
+
+        <div class="metric" id="bmiResult"></div>
+        <div class="metric" id="calResult"></div>
+      </div>
+
+      <!-- Timer -->
+      <div class="card">
+        <div class="card-pill">⏱️ Focus timer</div>
+        <h3 class="card-title">Pure training time</h3>
+        <p style="font-size:13px;color:var(--muted);margin-top:6px;">
+          Start the timer and focus only on your workout. Put your phone on flight mode
+          and give 25–45 minutes of real concentration.
+        </p>
+
+        <div class="timer-display" id="timerDisplay">00:00</div>
+        <div class="timer-controls">
+          <button class="btn btn-primary btn-small" id="startTimer">Start</button>
+          <button class="btn btn-ghost btn-small" id="pauseTimer">Pause</button>
+          <button class="btn btn-ghost btn-small" id="resetTimer">Reset</button>
+        </div>
+
+        <p class="metric">
+          Lifehack: 3×(15 min focus + 3–5 min rest) – a great daily minimum.
+        </p>
+      </div>
+
+      <!-- Mini checklist -->
+      <div class="card">
+        <div class="card-pill">✅ Daily checklist</div>
+        <h3 class="card-title">Today’s “Win” list</h3>
+        <ul style="margin-top:8px;font-size:13px;color:var(--muted);list-style:none;display:grid;gap:6px;">
+          <li>☑ 7–9 hours of sleep</li>
+          <li>☑ 2–3 liters of water</li>
+          <li>☑ At least 1 focused workout (run / gym / home)</li>
+          <li>☑ 10–15 minutes of stretching or mobility</li>
+          <li>☑ Aim for ~10k steps</li>
+        </ul>
+        <p class="metric">
+          Every day is a small win. Big shape is built from small, boring wins.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE LIBRARY -->
+<section id="library" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">exercise base</div>
+      <div class="section-title">Master the fundamental movements</div>
+      <p class="section-sub">
+        Click on the cards below to see technique tips, target muscles and where to plug
+        the exercise into your week.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card exercise-card">
+        <div class="card-pill">🦵 Lower body</div>
+        <h4>Squat</h4>
+        <div class="exercise-meta">Targets: quads, glutes, core</div>
+        <div class="exercise-detail">
+          <p>
+            Stand with feet about shoulder-width apart. Keep your back neutral, push the hips back and sit down.
+            Knees track over toes, not far beyond. Pause at the bottom, then drive up through the heels.
+          </p>
+          <p class="mt-8">
+            ➜ Works for all levels. On muscle days – heavier weight, lower reps;
+            on fat loss / running days – bodyweight or lighter load.
+          </p>
+        </div>
+      </article>
+
+      <article class="card exercise-card">
+        <div class="card-pill">🏋️‍♂️ Full body</div>
+        <h4>Deadlift</h4>
+        <div class="exercise-meta">Targets: posterior chain, back, grip</div>
+        <div class="exercise-detail">
+          <p>
+            Stand close to the bar. Neutral spine, braced core. Slight bend in the knees, push hips back,
+            keep the bar close to your body as you lift. Do not round your lower back.
+          </p>
+          <p class="mt-8">
+            ➜ Safety first: increase weight slowly, technique is the priority. 3–5 reps x 3–4 sets on strength days.
+          </p>
+        </div>
+      </article>
+
+      <article class="card exercise-card">
+        <div class="card-pill">💪 Upper body push</div>
+        <h4>Bench press / Push-ups</h4>
+        <div class="exercise-meta">Targets: chest, triceps, shoulders</div>
+        <div class="exercise-detail">
+          <p>
+            Focus on feeling the chest work. Elbows around 45° out from the body.
+            Control the bar or your body on the way down, exhale as you press and squeeze the chest.
+          </p>
+          <p class="mt-8">
+            ➜ Beginners – push-ups (can start from knees); intermediate/advanced – bench press.
+          </p>
+        </div>
+      </article>
+
+      <article class="card exercise-card">
+        <div class="card-pill">🏃 Cardio</div>
+        <h4>Zone 2 running</h4>
+        <div class="exercise-meta">Targets: heart, lungs, endurance</div>
+        <div class="exercise-detail">
+          <p>
+            Pace should allow you to talk in short sentences, but breathing is slightly elevated.
+            Usually 30–60 minutes. Heart rate roughly 60–70% of max.
+          </p>
+          <p class="mt-8">
+            ➜ Perfect for long runs and recovery days. A must-have in fat-loss and endurance blocks.
+          </p>
+        </div>
+      </article>
+
+      <article class="card exercise-card">
+        <div class="card-pill">🧠 Core</div>
+        <h4>Plank</h4>
+        <div class="exercise-meta">Targets: core stability</div>
+        <div class="exercise-detail">
+          <p>
+            Elbows under shoulders, body in a straight line. Don’t let your hips sag or rise too high.
+            Brace your abs and hold for 20–60 seconds.
+          </p>
+          <p class="mt-8">
+            ➜ Add 2–3 sets as a finisher to almost any session.
+          </p>
+        </div>
+      </article>
+
+      <article class="card exercise-card">
+        <div class="card-pill">🧘 Mobility</div>
+        <h4>Dynamic stretching</h4>
+        <div class="exercise-meta">Targets: mobility &amp; injury prevention</div>
+        <div class="exercise-detail">
+          <p>
+            Before training, use dynamic stretches: walking lunges, leg swings, arm circles, etc.
+            Move with control, don’t hold your breath.
+          </p>
+          <p class="mt-8">
+            ➜ 5–10 minutes before every session will boost performance and reduce injury risk.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / CTA -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">wrap-up</div>
+      <div class="section-title">Everything starts from one decision</div>
+      <p class="section-sub">
+        You don’t have to be perfect from day one. But if you start moving – even a little – today,
+        that’s a big win for your future self. FitGalaxy is just a tool that gives you structure.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="card">
+        <div class="card-pill">🎯 Goal → Plan → Action</div>
+        <h3 class="card-title">Challenge yourself for 30 days</h3>
+        <p class="tagline">
+          • Move at least 20 minutes every day  
+          • 3–4 structured workouts per week  
+          • Add sleep, water and food to your plan as well
+        </p>
+        <p class="tagline mt-8">
+          If you bookmark this page and open it daily, your brain will start to see it as a signal
+          of a new identity: you’re not just “someone who sometimes trains”, you’re the person
+          who takes responsibility for their health.
+        </p>
+        <button class="btn btn-primary mt-16" data-scroll="#planner">
+          🚀 Build your plan now
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-pill">💡 Tiny rules</div>
+        <ul style="margin-top:8px;font-size:13px;color:var(--muted);list-style:none;display:grid;gap:6px;">
+          <li>1) “Do absolutely nothing today” is not an option.</li>
+          <li>2) A bad workout is still better than none.</li>
+          <li>3) Build the habit before you over-optimize the split.</li>
+          <li>4) Progress is not a straight line, it’s waves.</li>
+          <li>5) Consistency &gt; Motivation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 FitGalaxy · Training, structure, health. One step – today.
+</footer>
+
+<script>
+  // Smooth scroll for header/nav & buttons with data-scroll
+  document.querySelectorAll('[data-scroll]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      const targetId = el.getAttribute('data-scroll') || el.getAttribute('href');
+      if(!targetId) return;
+      const section = document.querySelector(targetId.startsWith('#') ? targetId : '#'+targetId.replace('#',''));
+      if(section){
+        window.scrollTo({
+          top: section.offsetTop - 70,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+  // Planner
+  const planOutput = document.getElementById('planOutput');
+  const buildBtn = document.getElementById('buildPlanBtn');
+
+  const baseDays = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+  function buildPlan(){
+    const goal = document.getElementById('goalSelect').value;
+    const level = document.getElementById('levelSelect').value;
+    let days = parseInt(document.getElementById('daysInput').value,10) || 4;
+    if(days < 2) days = 2;
+    if(days > 7) days = 7;
+    const focus = (document.getElementById('focusInput').value || '').trim();
+
+    const templates = {
+      loss: [
+        'Cardio + full body (light weights, higher reps)',
+        'Zone 2 run + core work',
+        'HIIT 20–25 min + abs',
+        'Upper body + light cardio',
+        'Lower body + stretching',
+        'Long walk / easy jog',
+        'Full recovery: mobility, long sleep, low stress'
+      ],
+      muscle: [
+        'Push day (chest, shoulders, triceps)',
+        'Pull day (back, biceps)',
+        'Leg day (squats, lunges, deadlift variations)',
+        'Light cardio + core + stretching',
+        'Full body strength day',
+        'Active recovery / easy walk',
+        'Fully off – focus on sleep & nutrition'
+      ],
+      run: [
+        'Zone 2 easy run',
+        'Intervals (e.g. 6×400m)',
+        'Mobility + upper body strength',
+        'Tempo run / fartlek',
+        'Recovery run',
+        'Long run',
+        'Stretching, yoga, full rest'
+      ],
+      health: [
+        '30-minute full-body home workout',
+        '10–12k steps + light abs',
+        'Stretching, mobility, breathing',
+        'Light cardio + 10-minute plank variations',
+        'Full-body dumbbell session',
+        'Outdoor active walk / light sport',
+        'Active rest with family/friends'
+      ]
+    };
+
+    const planArray = templates[goal] || templates.health;
+    const levelNote =
+      level === 'beginner' ? ' (slightly reduce volume if needed)'
+      : level === 'advanced' ? ' (push intensity/weights a bit more)'
+      : '';
+
+    let html = '';
+    for(let i=0;i<7;i++){
+      const useThisDay = i < days ? planArray[i] : 'Recovery, stretching, extra sleep focus.';
+      let text = useThisDay + levelNote;
+      if(focus && i === 2){
+        text += ' + Extra focus: ' + focus;
+      }
+      html += `
+        <div class="plan-row">
+          <div class="plan-day">${baseDays[i]}</div>
+          <div class="plan-workout">${text}</div>
+        </div>
+      `;
+    }
+    planOutput.innerHTML = html;
+  }
+  buildBtn.addEventListener('click', buildPlan);
+  // initial
+  buildPlan();
+
+  // BMI & calories
+  const bmiEl = document.getElementById('bmiResult');
+  const calEl = document.getElementById('calResult');
+  document.getElementById('calcBtn').addEventListener('click', () => {
+    const h = parseFloat(document.getElementById('heightInput').value);
+    const w = parseFloat(document.getElementById('weightInput').value);
+    const gender = document.getElementById('genderInput').value;
+    const activity = parseFloat(document.getElementById('activityInput').value || '1.2');
+
+    if(!h || !w){
+      bmiEl.textContent = 'Please enter height and weight first.';
+      calEl.textContent = '';
+      return;
+    }
+
+    const heightM = h/100;
+    const bmi = w/(heightM*heightM);
+    let category = '';
+    if(bmi < 18.5) category = 'underweight';
+    else if(bmi < 25) category = 'normal-ish range';
+    else if(bmi < 30) category = 'overweight';
+    else category = 'obese range';
+
+    bmiEl.innerHTML = `BMI: <span class="value">${bmi.toFixed(1)}</span> → ${category}.`;
+
+    // Simple BMR (Mifflin-St Jeor) with rough age
+    const age = 22; // demo age, not user-specific
+    let BMR;
+    if(gender === 'male'){
+      BMR = 10*w + 6.25*h - 5*age + 5;
+    } else {
+      BMR = 10*w + 6.25*h - 5*age - 161;
+    }
+    const maintenance = BMR * activity;
+    const cut = maintenance - 400;
+    const bulk = maintenance + 300;
+
+    calEl.innerHTML = `
+      Approx. daily calories: <span class="value">${Math.round(maintenance)}</span> kcal.<br>
+      For fat loss ≈ <span class="value">${Math.round(cut)}</span> kcal, for muscle gain ≈ <span class="value">${Math.round(bulk)}</span> kcal.
+    `;
+  });
+
+  // Timer
+  const timerDisplay = document.getElementById('timerDisplay');
+  const startBtn = document.getElementById('startTimer');
+  const pauseBtn = document.getElementById('pauseTimer');
+  const resetBtn = document.getElementById('resetTimer');
+
+  let timerSeconds = 0;
+  let timerInterval = null;
+
+  function renderTimer(){
+    const m = Math.floor(timerSeconds/60);
+    const s = timerSeconds%60;
+    timerDisplay.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  function startTimerFn(){
+    if(timerInterval) return;
+    timerInterval = setInterval(() => {
+      timerSeconds++;
+      renderTimer();
+    },1000);
+  }
+  function pauseTimerFn(){
+    if(timerInterval){
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+  function resetTimerFn(){
+    pauseTimerFn();
+    timerSeconds = 0;
+    renderTimer();
+  }
+  startBtn.addEventListener('click', startTimerFn);
+  pauseBtn.addEventListener('click', pauseTimerFn);
+  resetBtn.addEventListener('click', resetTimerFn);
+  renderTimer();
+
+  // Exercise cards open/close
+  document.querySelectorAll('.exercise-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
